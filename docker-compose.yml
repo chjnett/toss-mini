@@ -1,0 +1,120 @@
+# ==========================================
+# Docker Compose for Toss Mini-App
+# ==========================================
+# 개발 및 프로덕션 환경 설정
+# ==========================================
+
+version: '3.8'
+
+services:
+  # ==========================================
+  # 개발 환경
+  # ==========================================
+  dev:
+    container_name: sleep-node-dev
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    ports:
+      - "5173:5173"
+    volumes:
+      # 소스 코드 마운트 (Hot Reload)
+      - .:/app
+      # node_modules는 컨테이너 것 사용 (성능 향상)
+      - /app/node_modules
+    environment:
+      - VITE_API_URL=https://dev-api.example.com
+      - VITE_ENV=development
+    networks:
+      - miniapp-network
+    # 개발 시에만 실행
+    profiles:
+      - dev
+
+  # ==========================================
+  # 프로덕션 환경
+  # ==========================================
+  prod:
+    container_name: sleep-node-prod
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        - VITE_API_URL=${VITE_API_URL:-https://api.example.com}
+        - VITE_ENV=production
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+    networks:
+      - miniapp-network
+    # 프로덕션 시에만 실행
+    profiles:
+      - prod
+
+  # ==========================================
+  # 📝 TODO: 백엔드 서버 (필요 시 추가)
+  # ==========================================
+  # backend:
+  #   container_name: sleep-node-backend
+  #   build:
+  #     context: ../backend
+  #     dockerfile: Dockerfile
+  #   ports:
+  #     - "3000:3000"
+  #   environment:
+  #     - NODE_ENV=production
+  #     - DATABASE_URL=${DATABASE_URL}
+  #   networks:
+  #     - miniapp-network
+  #   depends_on:
+  #     - postgres
+  #   profiles:
+  #     - prod
+
+  # ==========================================
+  # 📝 TODO: 데이터베이스 (필요 시 추가)
+  # ==========================================
+  # postgres:
+  #   container_name: sleep-node-db
+  #   image: postgres:15-alpine
+  #   ports:
+  #     - "5432:5432"
+  #   environment:
+  #     - POSTGRES_DB=sleepnode
+  #     - POSTGRES_USER=${DB_USER:-postgres}
+  #     - POSTGRES_PASSWORD=${DB_PASSWORD:-password}
+  #   volumes:
+  #     - postgres-data:/var/lib/postgresql/data
+  #   networks:
+  #     - miniapp-network
+  #   profiles:
+  #     - prod
+
+networks:
+  miniapp-network:
+    driver: bridge
+
+# volumes:
+#   postgres-data:
+
+# ==========================================
+# 사용법:
+# ==========================================
+#
+# 개발 환경 실행:
+#   docker-compose --profile dev up
+#
+# 프로덕션 환경 실행:
+#   docker-compose --profile prod up -d
+#
+# 중지:
+#   docker-compose --profile dev down
+#   docker-compose --profile prod down
+#
+# 빌드부터 다시:
+#   docker-compose --profile prod up --build
+#
+# 로그 확인:
+#   docker-compose --profile prod logs -f
+#
+# ==========================================

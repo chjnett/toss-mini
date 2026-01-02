@@ -1,0 +1,37 @@
+# ==========================================
+# Development Dockerfile
+# Hot-reload 개발 환경용
+# ==========================================
+
+FROM node:20-alpine
+
+# 작업 디렉토리 설정
+WORKDIR /app
+
+# 패키지 파일 복사
+COPY package*.json ./
+
+# 의존성 설치
+RUN npm install --legacy-peer-deps
+
+# 소스 코드 복사 (볼륨 마운트로 대체 가능)
+COPY . .
+
+# 포트 노출
+EXPOSE 5173
+
+# 개발 서버 실행 (--host로 외부 접근 허용)
+CMD ["npm", "run", "dev:host"]
+
+# ==========================================
+# 사용법:
+# ==========================================
+# 빌드:
+#   docker build -f Dockerfile.dev -t sleep-node-miniapp:dev .
+#
+# 실행:
+#   docker run -p 5173:5173 -v $(pwd):/app sleep-node-miniapp:dev
+#
+# 접속:
+#   http://localhost:5173
+# ==========================================

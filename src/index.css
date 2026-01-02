@@ -1,0 +1,71 @@
+/**
+ * 전역 스타일
+ *
+ * 📝 TODO: TDS 스타일 시스템과 통합
+ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #f8f9fa;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* 📝 TODO: TDS 토큰 시스템 적용
+ *
+ * TDS는 디자인 토큰 시스템을 제공합니다:
+ * - 색상 (Primary, Secondary, Gray 등)
+ * - 타이포그래피 (Font Size, Weight, Line Height)
+ * - 간격 (Spacing)
+ * - Border Radius
+ *
+ * 참고: https://tossmini-docs.toss.im/tds-mobile/
+ */
+
+/* 버튼 기본 스타일 리셋 */
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  outline: none;
+}
+
+/* 링크 기본 스타일 */
+a {
+  color: #3182F6;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* 스크롤바 커스터마이징 (선택사항) */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}

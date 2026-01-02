@@ -1,0 +1,123 @@
+# ========================================
+# Dependencies
+# ========================================
+node_modules/
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# ========================================
+# Build Output
+# ========================================
+dist/
+dist-ssr/
+build/
+out/
+*.local
+
+# ========================================
+# Logs
+# ========================================
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# ========================================
+# Environment Variables (중요!)
+# ========================================
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# 앱인토스 콘솔에서 받은 키 파일들
+*.key
+*.pem
+secrets/
+
+# ========================================
+# OS Files
+# ========================================
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ========================================
+# Editor / IDE
+# ========================================
+# VSCode
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.code-workspace
+
+# JetBrains IDEs
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# Vim
+*.swp
+*.swo
+*~
+
+# ========================================
+# TypeScript
+# ========================================
+*.tsbuildinfo
+.tsbuildinfo
+
+# ========================================
+# Testing
+# ========================================
+coverage/
+.nyc_output/
+*.lcov
+
+# ========================================
+# Misc
+# ========================================
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+.cache/
+.temp/
+temp/
+
+# ========================================
+# Docker (선택적으로 ignore)
+# ========================================
+# Docker 관련 파일은 보통 버전 관리에 포함하지만,
+# 민감한 정보가 있다면 아래 주석 해제
+# docker-compose.override.yml
+# .dockerignore
+
+# ========================================
+# 토스 미니앱 특화
+# ========================================
+# 앱인토스 콘솔에서 다운로드한 설정 파일
+# (프로젝트에 따라 조정)
+granite.config.local.ts
+
+# 광고/결제 테스트 데이터
+test-data/
+*.test.json
+
+# ========================================
+# 사용자 정의
+# ========================================
+# 📝 TODO: 프로젝트에 맞게 추가
+# 예: 특정 에셋 파일, 임시 파일 등

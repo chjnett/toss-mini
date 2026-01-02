@@ -1,0 +1,31 @@
+{
+  "name": "sleep-node-miniapp",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "dev:host": "vite --host",
+    "build": "tsc && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@apps-in-toss/web-framework": "^1.6.2",
+    "react": "18.2.0",
+    "react-dom": "18.2.0",
+    "three": "^0.160.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.0",
+    "@types/react-dom": "^18.2.0",
+    "@types/three": "^0.160.0",
+    "@vitejs/plugin-react": "^4.2.0",
+    "typescript": "^5.3.0",
+    "vite": "^5.0.0"
+  },
+  "comments": {
+    "packages": "필수 패키지 설치 안내",
+    "tds": "TDS 설치: npm install @toss/tds-mobile",
+    "note": "개발 시작 전 DEVELOPMENT_GUIDE.md를 참고하세요"
+  }
+}
